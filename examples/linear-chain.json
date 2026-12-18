@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "projectName": "串行写作",
+  "startDate": "2026-12-21",
+  "deadline": "2027-01-18",
+  "dailyMinutes": 120,
+  "tasks": [
+    {
+      "id": "A",
+      "name": "提纲",
+      "durationMinutes": 60,
+      "dependencies": []
+    },
+    {
+      "id": "B",
+      "name": "初稿",
+      "durationMinutes": 120,
+      "dependencies": [
+        "A"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "校对",
+      "durationMinutes": 180,
+      "dependencies": [
+        "B"
+      ]
+    }
+  ]
+}

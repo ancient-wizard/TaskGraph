@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "projectName": "数据结构与算法大作业 · 课程计划复盘",
+  "startDate": "2026-12-17",
+  "deadline": "2027-01-17",
+  "dailyMinutes": 120,
+  "tasks": [
+    {
+      "id": "A",
+      "name": "需求与环境核验",
+      "durationMinutes": 240,
+      "dependencies": []
+    },
+    {
+      "id": "B",
+      "name": "接口设计与手算",
+      "durationMinutes": 300,
+      "dependencies": [
+        "A"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "图算法与关键路径单测",
+      "durationMinutes": 540,
+      "dependencies": [
+        "B"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "单人调度与日期处理",
+      "durationMinutes": 360,
+      "dependencies": [
+        "C"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "网页原型及任务编辑",
+      "durationMinutes": 600,
+      "dependencies": [
+        "B"
+      ]
+    },
+    {
+      "id": "F",
+      "name": "系统集成、回放与导出",
+      "durationMinutes": 420,
+      "dependencies": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "G",
+      "name": "正确性、性能与浏览器验证",
+      "durationMinutes": 420,
+      "dependencies": [
+        "F"
+      ]
+    },
+    {
+      "id": "H",
+      "name": "课程报告与答辩准备",
+      "durationMinutes": 360,
+      "dependencies": [
+        "G"
+      ]
+    },
+    {
+      "id": "I",
+      "name": "干净复现与版本核验",
+      "durationMinutes": 180,
+      "dependencies": [
+        "H"
+      ]
+    }
+  ]
+}

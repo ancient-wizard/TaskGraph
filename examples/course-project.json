@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "projectName": "课程大作业",
+  "startDate": "2026-12-21",
+  "deadline": "2027-01-18",
+  "dailyMinutes": 120,
+  "tasks": [
+    {
+      "id": "A",
+      "name": "需求分析",
+      "durationMinutes": 120,
+      "dependencies": []
+    },
+    {
+      "id": "B",
+      "name": "核心算法实现",
+      "durationMinutes": 240,
+      "dependencies": [
+        "A"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "网页界面设计",
+      "durationMinutes": 180,
+      "dependencies": [
+        "A"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "系统集成测试",
+      "durationMinutes": 120,
+      "dependencies": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "报告撰写",
+      "durationMinutes": 180,
+      "dependencies": [
+        "D"
+      ]
+    },
+    {
+      "id": "F",
+      "name": "最终提交检查",
+      "durationMinutes": 60,
+      "dependencies": [
+        "E"
+      ]
+    }
+  ]
+}

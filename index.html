@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskGraph · 课程任务排程器</title><link rel="stylesheet" href="src/styles/main.css"></head>
+<body>
+<header><nav><strong><svg width="33" height="33" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#295ee8"/><path d="M10 10v16m0-8h9q7 0 7-7" stroke="white" stroke-width="2.4"/><g fill="white"><circle cx="10" cy="10" r="3.4"/><circle cx="10" cy="26" r="3.4"/><circle cx="26" cy="10" r="3.4"/></g></svg>TaskGraph</strong><span class="subtitle">课程任务排程器</span><span class="space"></span><small id="saved"></small>
+<button id="open"><i data-i="up"></i>导入</button><input id="file" type="file" accept=".json" hidden>
+<div class="menu"><button id="export"><i data-i="down"></i>导出<i data-i="chev"></i></button><div hidden id="exports"><button id="json">项目 JSON</button><button id="csv">每日计划 CSV</button></div></div></nav></header>
+<main>
+<section class="title"><div class="menu"><button id="project" title="切换示例或新建项目"><b></b><i data-i="chev"></i></button><div id="samples" hidden></div></div>
+<span class="space"></span><button id="settings"><i data-i="tune"></i>排程设置</button><button class="blue" id="add"><i data-i="plus"></i>添加任务</button></section>
+<div id="notice" role="status" hidden></div>
+<section id="metrics"></section>
+<div class="panel">
+<section class="tabs"><button data-view="graph"><i data-i="graph"></i>依赖图</button><button data-view="days"><i data-i="bars"></i>每日计划</button><button data-view="demo"><i data-i="play"></i>算法演示</button><span class="space"></span><div id="legend"></div></section>
+<div id="stage"></div><div id="foot"></div>
+</div>
+<div class="panel"><section class="listhead"><h2>任务清单</h2><b id="count"></b><span class="space"></span><button id="details">时间参数<i data-i="chev"></i></button></section>
+<div class="scroll"><table id="tasks"></table></div></div>
+<footer>TaskGraph &nbsp; v1.0.0 <span class="space"></span>以分钟计算 · 每天容量相同，含周末</footer>
+</main>
+<dialog><form id="form"><section><h2 id="caption"></h2><span class="space"></span><button type="button" id="close" aria-label="关闭">×</button></section><div id="fields"></div><p id="error" role="alert"></p><section><button type="button" id="remove">删除任务</button><span class="space"></span><button type="button" id="cancel">取消</button><button class="blue" id="submit">保存</button></section></form></dialog>
+<script type="module" src="src/main.js"></script></body></html>

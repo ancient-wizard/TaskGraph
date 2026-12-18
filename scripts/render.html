@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>TaskGraph 渲染实验</title>
+<link rel="stylesheet" href="../src/styles/main.css">
+<main><h2>依赖图渲染实验</h2><p>测量构建标记、替换 DOM 和强制布局的时间，不含屏幕合成。超过 100 个节点测量简化任务表。</p>
+<pre id="result">运行中</pre><div id="target"></div></main>
+<script type="module">
+import {generate} from './data.js'
+import {solve} from '../src/core/scheduler.js'
+import {diagram} from '../src/ui/draw.js'
+const target=document.querySelector('#target'), results=[]
+for(const n of [10,50,100,500,1000]){
+  const p=generate(n,20261217,'稀疏'),r=solve(p),raw=[]
+  for(let i=-5;i<20;i++){
+    const start=performance.now()
+    target.innerHTML=n<=100?diagram(r,-1).html:'<table>'+p.tasks.map(t=>'<tr><td>'+t.name+'</td><td>'+t.dependencies.join(',')+'</td></tr>').join('')+'</table>'
+    target.getBoundingClientRect()
+    if(i>=0) raw.push(performance.now()-start)
+  }
+  const sorted=raw.toSorted((a,b)=>a-b)
+  results.push({n,median:(sorted[9]+sorted[10])/2,p95:sorted[18],raw})
+  target.replaceChildren()
+  await new Promise(resolve=>requestAnimationFrame(resolve))
+}
+document.querySelector('#result').textContent=JSON.stringify(results,null,2)
+</script>

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "projectName": "临近截止",
+  "startDate": "2026-12-21",
+  "deadline": "2026-12-22",
+  "dailyMinutes": 120,
+  "tasks": [
+    {
+      "id": "A",
+      "name": "需求分析",
+      "durationMinutes": 120,
+      "dependencies": []
+    },
+    {
+      "id": "B",
+      "name": "核心算法实现",
+      "durationMinutes": 240,
+      "dependencies": [
+        "A"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "网页界面设计",
+      "durationMinutes": 180,
+      "dependencies": [
+        "A"
+      ]
+    }
+  ]
+}

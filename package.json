@@ -1,0 +1,1 @@
+{"name":"taskgraph","private":true,"version":"1.0.0","type":"module","scripts":{"test":"node --test","verify":"node scripts/verify.js","bench":"node scripts/benchmark.js"}}

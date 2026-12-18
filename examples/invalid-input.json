@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "projectName": "非法耗时",
+  "startDate": "2026-12-21",
+  "deadline": "2027-01-18",
+  "dailyMinutes": 120,
+  "tasks": [
+    {
+      "id": "A",
+      "name": "需求分析",
+      "durationMinutes": -60,
+      "dependencies": []
+    }
+  ]
+}

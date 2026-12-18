@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "projectName": "循环依赖",
+  "startDate": "2026-12-21",
+  "deadline": "2027-01-18",
+  "dailyMinutes": 120,
+  "tasks": [
+    {
+      "id": "A",
+      "name": "需求分析",
+      "durationMinutes": 60,
+      "dependencies": [
+        "C"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "核心算法实现",
+      "durationMinutes": 120,
+      "dependencies": [
+        "A"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "网页界面设计",
+      "durationMinutes": 180,
+      "dependencies": [
+        "B"
+      ]
+    }
+  ]
+}
