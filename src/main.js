@@ -207,13 +207,14 @@ function render() {
       demo ? playbackStep : -1,
       demo ? degrees(scheduleResult, playbackStep) : null,
     )
-    const canvas = stage.querySelector('.canvas')
+    // 旧画布移出页面后滚动值归零，须在替换前读取。
+    const { scrollLeft = 0, scrollTop = 0 } = stage.querySelector('.canvas') || {}
     const width = Math.max(Math.min(stage.clientWidth, w * 1.14), w * 0.9)
     stage.innerHTML = `<div class="canvas" tabindex="0" aria-label="任务图，可滚动查看"><div style="width:${width * zoom}px">${html}</div></div>
       <div class="tools"><button id="minus" aria-label="缩小" ${zoom <= 0.4 ? 'disabled' : ''}>${icon('minus')}</button>
       <span>${Math.round(zoom * 100)}%</span><button id="plus" aria-label="放大" ${zoom >= 2 ? 'disabled' : ''}>${icon('plus')}</button>
       <button id="fit" title="恢复默认缩放" aria-label="恢复默认缩放">${icon('fit')}</button></div>`
-    if (canvas) stage.firstElementChild.scrollTo(canvas.scrollLeft, canvas.scrollTop)
+    stage.firstElementChild.scrollTo(scrollLeft, scrollTop)
   }
   if (demo) {
     const end = playbackStep === scheduleResult.order.length
@@ -473,7 +474,7 @@ document.addEventListener('keydown', (e) => {
     ['z', 'y'].includes(e.key.toLowerCase())
   ) {
     e.preventDefault()
-    $(e.key.toLowerCase() === 'z' ? 'undo' : 'redo').click()
+    $(e.key.toLowerCase() === 'z' && !e.shiftKey ? 'undo' : 'redo').click()
   }
 })
 function navigation() {

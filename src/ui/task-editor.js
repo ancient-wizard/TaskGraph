@@ -73,6 +73,10 @@ export function openEditor({ id, settings, p, r, update, stop, render }) {
       limit = 50
       choices()
     }
+    // 搜索框在表单内，回车会触发提交，任务会在选好前置项之前被保存。
+    $('depQuery').onkeydown = (e) => {
+      if (e.key === 'Enter') e.preventDefault()
+    }
     choices()
   }
   function save(next) {
