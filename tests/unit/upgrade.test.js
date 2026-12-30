@@ -67,3 +67,17 @@ test('同余量下新就绪短链让位于更长的链', () => {
   check(project)
   assert.deepEqual(solve(project).sequence, ['A', 'Z', 'B'])
 })
+
+test('存档损坏或版本不识别时仍可清除和重新保存', async () => {
+  for (const broken of ['{', '{"schemaVersion":2}']) {
+    let raw = broken
+    const w = workspace({ getItem: () => raw, setItem: (key, v) => (raw = v) })
+    assert.throws(() => w.load())
+    assert.equal(raw, broken)
+    await w.clear()
+    assert.equal(JSON.parse(raw).disabled, true)
+    const p = generate(1, 1)
+    await w.save(p, false)
+    assert.deepEqual(w.load().valid, p)
+  }
+})

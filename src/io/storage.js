@@ -6,10 +6,12 @@ export function workspace(store) {
     queue = Promise.resolve()
   function load() {
     const raw = store.getItem(key)
+    // 先记下快照。存档损坏时解析会抛错，之后仍要能清除或重新保存。
+    expected = raw
+    record = {}
     const data = JSON.parse(raw)
     if (data && data.schemaVersion !== 1 && !Number.isInteger(data.revision)) throw Error('无法识别存档')
     record = data?.schemaVersion === 1 ? { valid: data } : data || {}
-    expected = raw
     return record
   }
   function commit(change) {
